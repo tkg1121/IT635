@@ -35,13 +35,13 @@ The solution is built with:
 |-- sample_data/
 |   `-- cmdb_snapshot.json
 |-- screenshots/
-|   |-- 01-postgres-tables.png
-|   |-- 02-postgres-hosts.png
-|   |-- 03-cli-list-hosts.png
-|   |-- 04-cli-show-users.png
-|   |-- 05-cli-show-storage.png
-|   |-- 06-cli-ingest.png
-|   `-- 07-snapshot-preview.png
+|   |-- 01-proxmox-container-status.png
+|   |-- 02-postgres-tables.png
+|   |-- 03-postgres-hosts.png
+|   |-- 04-cli-list-hosts.png
+|   |-- 05-cli-show-users.png
+|   |-- 06-cli-show-storage.png
+|   `-- 07-cli-ingest.png
 |-- sql/
 |   |-- 00_create_database.sql
 |   |-- 01_schema.sql
@@ -76,15 +76,19 @@ Primary keys, foreign keys, and sequences are used to preserve relationships bet
 
 ### PostgreSQL Session
 
-The screenshots below were captured from the running CMDB container after the database was initialized.
+The screenshots below were captured from the running Proxmox environment at `172.18.0.100` as `root`, using `pct exec 111 -- ...` to run commands inside the CMDB container.
+
+**Container status from the Proxmox host**
+
+![Proxmox container status](screenshots/01-proxmox-container-status.png)
 
 **Table list**
 
-![PostgreSQL tables](screenshots/01-postgres-tables.png)
+![PostgreSQL tables](screenshots/02-postgres-tables.png)
 
 **Host records**
 
-![PostgreSQL host records](screenshots/02-postgres-hosts.png)
+![PostgreSQL host records](screenshots/03-postgres-hosts.png)
 
 ## Setup
 
@@ -141,19 +145,19 @@ Available commands:
 
 **List hosts**
 
-![CLI list hosts](screenshots/03-cli-list-hosts.png)
+![CLI list hosts](screenshots/04-cli-list-hosts.png)
 
 **Show users for web-01**
 
-![CLI show users](screenshots/04-cli-show-users.png)
+![CLI show users](screenshots/05-cli-show-users.png)
 
 **Show storage for db-01**
 
-![CLI show storage](screenshots/05-cli-show-storage.png)
+![CLI show storage](screenshots/06-cli-show-storage.png)
 
 **Ingest a collected snapshot**
 
-![CLI ingest](screenshots/06-cli-ingest.png)
+![CLI ingest](screenshots/07-cli-ingest.png)
 
 ## Ansible Collection Workflow
 
@@ -172,10 +176,6 @@ ansible-playbook -i ansible/inventory.ini ansible/playbooks/collect_cmdb.yml
 ```
 
 The output is normalized into the same JSON structure expected by the ingestion command.
-
-### Snapshot Example
-
-![Snapshot preview](screenshots/07-snapshot-preview.png)
 
 ## Notes
 
