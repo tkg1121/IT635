@@ -1,0 +1,1 @@
+"""Lightweight CMDB application package."""

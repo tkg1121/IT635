@@ -1,0 +1,170 @@
+{
+  "generated_at": "2026-04-09T22:05:00Z",
+  "hosts": [
+    {
+      "hostname": "web-01",
+      "primary_ip": "192.168.56.21",
+      "operating_system": "Ubuntu 22.04.4 LTS",
+      "os_family": "Debian",
+      "kernel_version": "6.8.0-40-generic",
+      "total_storage_gb": 120.0,
+      "last_seen": "2026-04-09T22:05:00Z",
+      "users": [
+        {
+          "username": "root",
+          "uid": 0,
+          "home_directory": "/root",
+          "shell": "/bin/bash",
+          "disabled": false,
+          "is_system": true
+        },
+        {
+          "username": "ansible",
+          "uid": 1001,
+          "home_directory": "/home/ansible",
+          "shell": "/bin/bash",
+          "disabled": false,
+          "is_system": false
+        },
+        {
+          "username": "deploy",
+          "uid": 1002,
+          "home_directory": "/home/deploy",
+          "shell": "/bin/bash",
+          "disabled": false,
+          "is_system": false
+        }
+      ],
+      "storage_volumes": [
+        {
+          "device_name": "/dev/sda1",
+          "mount_point": "/",
+          "filesystem_type": "ext4",
+          "total_gb": 80.0,
+          "used_gb": 28.0,
+          "available_gb": 52.0,
+          "usage_percent": 35.0
+        },
+        {
+          "device_name": "/dev/sdb1",
+          "mount_point": "/var/www",
+          "filesystem_type": "xfs",
+          "total_gb": 40.0,
+          "used_gb": 14.0,
+          "available_gb": 26.0,
+          "usage_percent": 35.0
+        }
+      ]
+    },
+    {
+      "hostname": "db-01",
+      "primary_ip": "192.168.56.22",
+      "operating_system": "Rocky Linux 9.4",
+      "os_family": "RedHat",
+      "kernel_version": "5.14.0-427.13.1.el9_4.x86_64",
+      "total_storage_gb": 400.0,
+      "last_seen": "2026-04-09T22:05:00Z",
+      "users": [
+        {
+          "username": "root",
+          "uid": 0,
+          "home_directory": "/root",
+          "shell": "/bin/bash",
+          "disabled": false,
+          "is_system": true
+        },
+        {
+          "username": "postgres",
+          "uid": 26,
+          "home_directory": "/var/lib/pgsql",
+          "shell": "/bin/bash",
+          "disabled": false,
+          "is_system": true
+        },
+        {
+          "username": "dbadmin",
+          "uid": 1100,
+          "home_directory": "/home/dbadmin",
+          "shell": "/bin/bash",
+          "disabled": false,
+          "is_system": false
+        }
+      ],
+      "storage_volumes": [
+        {
+          "device_name": "/dev/sda1",
+          "mount_point": "/",
+          "filesystem_type": "xfs",
+          "total_gb": 100.0,
+          "used_gb": 42.0,
+          "available_gb": 58.0,
+          "usage_percent": 42.0
+        },
+        {
+          "device_name": "/dev/sdb1",
+          "mount_point": "/var/lib/postgresql",
+          "filesystem_type": "xfs",
+          "total_gb": 300.0,
+          "used_gb": 185.0,
+          "available_gb": 115.0,
+          "usage_percent": 61.67
+        }
+      ]
+    },
+    {
+      "hostname": "backup-01",
+      "primary_ip": "192.168.56.23",
+      "operating_system": "Debian 12",
+      "os_family": "Debian",
+      "kernel_version": "6.1.0-18-amd64",
+      "total_storage_gb": 1024.0,
+      "last_seen": "2026-04-09T22:05:00Z",
+      "users": [
+        {
+          "username": "root",
+          "uid": 0,
+          "home_directory": "/root",
+          "shell": "/bin/bash",
+          "disabled": false,
+          "is_system": true
+        },
+        {
+          "username": "backupsvc",
+          "uid": 1200,
+          "home_directory": "/srv/backupsvc",
+          "shell": "/usr/sbin/nologin",
+          "disabled": true,
+          "is_system": false
+        },
+        {
+          "username": "operator",
+          "uid": 1201,
+          "home_directory": "/home/operator",
+          "shell": "/bin/bash",
+          "disabled": false,
+          "is_system": false
+        }
+      ],
+      "storage_volumes": [
+        {
+          "device_name": "/dev/sda1",
+          "mount_point": "/",
+          "filesystem_type": "ext4",
+          "total_gb": 64.0,
+          "used_gb": 17.0,
+          "available_gb": 47.0,
+          "usage_percent": 26.56
+        },
+        {
+          "device_name": "/dev/sdb1",
+          "mount_point": "/backup",
+          "filesystem_type": "ext4",
+          "total_gb": 960.0,
+          "used_gb": 310.0,
+          "available_gb": 650.0,
+          "usage_percent": 32.29
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+---
+- name: Collect CMDB data from managed hosts
+  hosts: managed
+  gather_facts: true
+  become: true
+
+  tasks:
+    - name: Collect local passwd database
+      ansible.builtin.getent:
+        database: passwd
+
+    - name: Initialize normalized user list
+      ansible.builtin.set_fact:
+        cmdb_users: []
+
+    - name: Normalize local user accounts
+      ansible.builtin.set_fact:
+        cmdb_users: "{{ cmdb_users + [normalized_user] }}"
+      vars:
+        normalized_user:
+          username: "{{ item.key }}"
+          uid: "{{ item.value[1] | int }}"
+          home_directory: "{{ item.value[4] }}"
+          shell: "{{ item.value[5] }}"
+          disabled: "{{ item.value[5] in ['/usr/sbin/nologin', '/sbin/nologin', '/bin/false'] }}"
+          is_system: "{{ (item.value[1] | int) < 1000 }}"
+      loop: "{{ getent_passwd | dict2items }}"
+      loop_control:
+        label: "{{ item.key }}"
+
+    - name: Initialize normalized storage list
+      ansible.builtin.set_fact:
+        cmdb_storage_volumes: []
+
+    - name: Normalize mounted filesystems
+      ansible.builtin.set_fact:
+        cmdb_storage_volumes: "{{ cmdb_storage_volumes + [normalized_volume] }}"
+      vars:
+        normalized_volume:
+          device_name: "{{ item.device }}"
+          mount_point: "{{ item.mount }}"
+          filesystem_type: "{{ item.fstype }}"
+          total_gb: "{{ ((item.size_total | float) / 1073741824) | round(2) }}"
+          used_gb: "{{ (((item.size_total | float) - (item.size_available | float)) / 1073741824) | round(2) }}"
+          available_gb: "{{ ((item.size_available | float) / 1073741824) | round(2) }}"
+          usage_percent: "{{ ((((item.size_total | float) - (item.size_available | float)) / (item.size_total | float) * 100) if (item.size_total | float) > 0 else 0) | round(2) }}"
+      loop: "{{ ansible_mounts }}"
+      loop_control:
+        label: "{{ item.mount }}"
+      when: item.mount is defined
+
+    - name: Build normalized host record
+      ansible.builtin.set_fact:
+        cmdb_host_record:
+          hostname: "{{ ansible_hostname }}"
+          primary_ip: "{{ ansible_default_ipv4.address | default(ansible_all_ipv4_addresses | first | default('127.0.0.1')) }}"
+          operating_system: "{{ ansible_distribution }} {{ ansible_distribution_version }}"
+          os_family: "{{ ansible_os_family }}"
+          kernel_version: "{{ ansible_kernel }}"
+          total_storage_gb: "{{ ((ansible_mounts | map(attribute='size_total') | map('float') | sum(start=0.0)) / 1073741824) | round(2) }}"
+          last_seen: "{{ lookup('pipe', 'python -c \"from datetime import datetime, timezone; print(datetime.now(timezone.utc).isoformat())\"') }}"
+          users: "{{ cmdb_users }}"
+          storage_volumes: "{{ cmdb_storage_volumes }}"
+
+- name: Write aggregated CMDB snapshot to the control node
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+    cmdb_output_file: "{{ playbook_dir }}/../../sample_data/cmdb_snapshot.generated.json"
+    target_hosts: "{{ groups['managed'] | default([]) }}"
+
+  tasks:
+    - name: Ensure output directory exists
+      ansible.builtin.file:
+        path: "{{ cmdb_output_file | dirname }}"
+        state: directory
+        mode: "0755"
+
+    - name: Write normalized CMDB snapshot
+      ansible.builtin.copy:
+        dest: "{{ cmdb_output_file }}"
+        mode: "0644"
+        content: |
+          {{ {
+               'generated_at': lookup('pipe', 'python -c "from datetime import datetime, timezone; print(datetime.now(timezone.utc).isoformat())"'),
+               'hosts': target_hosts | map('extract', hostvars, 'cmdb_host_record') | list
+             } | to_nice_json }}
