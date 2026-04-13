@@ -1,183 +1,150 @@
-# IT 635 - Lightweight CMDB
+# IT 635 - Live CMDB Project
 
-This repository contains my IT 635 midterm project: a lightweight Configuration Management Database (CMDB) that collects host configuration data and stores it in PostgreSQL for querying through a Python application.
+This repository contains a live Configuration Management Database (CMDB) project built for IT 635. The project uses Ansible to collect configuration data from real Proxmox guests, stores the results in PostgreSQL, and presents the collected information through a Python web dashboard.
 
-## Overview
+## Live Lab Deployment
 
-The goal of this project is to automate the collection and storage of common system details that are often tracked manually in small IT environments.
+This project was deployed in a real Proxmox environment on `172.18.0.100`.
 
-The project tracks:
+Lab components used for the live demo:
 
-- hostname and IP address
-- operating system and kernel version
-- local user accounts
-- storage volumes and disk usage
+- controller / database / web app: LXC `111` (`it635-db`)
+- managed container: LXC `115` (`cmdb-ubuntu-ct`)
+- managed container: LXC `116` (`cmdb-debian-ct`)
+- managed virtual machine: VM `117` (`cmdb-rocky-vm`)
 
-The solution is built with:
+The controller runs:
 
-- PostgreSQL for relational storage
-- Ansible for system data collection
-- Python for ingestion and query workflows
+- PostgreSQL for CMDB storage
+- Ansible for fact gathering
+- Python CLI ingestion commands
+- Flask + Gunicorn for the web dashboard
 
-## Repository Structure
+## Project Files
 
-```text
-.
-|-- ansible/
-|   |-- inventory.ini
-|   `-- playbooks/
-|       `-- collect_cmdb.yml
-|-- app/
-|   |-- __init__.py
-|   |-- cli.py
-|   |-- db.py
-|   `-- ingest.py
-|-- sample_data/
-|   `-- cmdb_snapshot.json
-|-- screenshots/
-|   |-- 01-proxmox-container-status.png
-|   |-- 02-postgres-tables.png
-|   |-- 03-postgres-hosts.png
-|   |-- 04-cli-list-hosts.png
-|   |-- 05-cli-show-users.png
-|   |-- 06-cli-show-storage.png
-|   `-- 07-cli-ingest.png
-|-- sql/
-|   |-- 00_create_database.sql
-|   |-- 01_schema.sql
-|   `-- 02_sample_data.sql
-|-- .env.example
-|-- .gitignore
-|-- README.md
-`-- requirements.txt
-```
-
-## Core Files
-
-- database setup: [sql/00_create_database.sql](sql/00_create_database.sql)
+- database creation: [sql/00_create_database.sql](sql/00_create_database.sql)
 - schema definition: [sql/01_schema.sql](sql/01_schema.sql)
 - sample seed data: [sql/02_sample_data.sql](sql/02_sample_data.sql)
-- Python CLI: [app/cli.py](app/cli.py)
-- database connection helper: [app/db.py](app/db.py)
+- live collection playbook: [ansible/playbooks/collect_cmdb.yml](ansible/playbooks/collect_cmdb.yml)
+- live inventory: [ansible/inventory.ini](ansible/inventory.ini)
+- query CLI: [app/cli.py](app/cli.py)
 - ingestion logic: [app/ingest.py](app/ingest.py)
-- Ansible inventory: [ansible/inventory.ini](ansible/inventory.ini)
-- Ansible playbook: [ansible/playbooks/collect_cmdb.yml](ansible/playbooks/collect_cmdb.yml)
-- sample collected snapshot: [sample_data/cmdb_snapshot.json](sample_data/cmdb_snapshot.json)
+- live collection runner: [app/collection.py](app/collection.py)
+- dashboard application: [app/web.py](app/web.py)
+- query helpers: [app/queries.py](app/queries.py)
+- example environment file: [.env.example](.env.example)
+- systemd unit used for deployment: [deploy/it635-cmdb.service](deploy/it635-cmdb.service)
+- live snapshot example from the deployed lab: [sample_data/cmdb_snapshot_live.json](sample_data/cmdb_snapshot_live.json)
 
 ## Database Design
 
-The schema uses three related tables:
+The CMDB stores data in three related tables:
 
 - `hosts`
 - `users`
 - `storage_volumes`
 
-Primary keys, foreign keys, and sequences are used to preserve relationships between records.
+The schema uses primary keys, foreign keys, and sequences. Host records also store virtualization metadata so the dashboard can distinguish Proxmox containers from virtual machines.
 
-### PostgreSQL Session
+## Live Screenshots
 
-The screenshots below were captured from the running Proxmox environment at `172.18.0.100` as `root`, using `pct exec 111 -- ...` to run commands inside the CMDB container.
+The screenshots below were captured from the actual Proxmox deployment and the live dashboard after collecting data from the managed guests.
 
-**Container status from the Proxmox host**
+### Proxmox Guest Summary
 
-![Proxmox container status](screenshots/01-proxmox-container-status.png)
+![Proxmox container summary](screenshots/01-proxmox-container-summary.png)
 
-**Table list**
+### Proxmox noVNC Console for the Controller Container
 
-![PostgreSQL tables](screenshots/02-postgres-tables.png)
+![Proxmox container console](screenshots/02-proxmox-container-console.png)
 
-**Host records**
+### Proxmox noVNC Console for the Managed VM
 
-![PostgreSQL host records](screenshots/03-postgres-hosts.png)
+![Proxmox VM console](screenshots/03-proxmox-vm-console.png)
 
-## Setup
+### Live Dashboard
 
-### 1. Create the database and application user
+![Live dashboard](screenshots/04-web-dashboard.png)
 
-```powershell
+### Host Inventory View
+
+![Web hosts view](screenshots/05-web-hosts.png)
+
+### Host Detail View
+
+![Web host detail](screenshots/06-web-host-detail.png)
+
+## Running the Project
+
+### 1. Create the database
+
+```bash
 psql -U postgres -f sql/00_create_database.sql
-```
-
-### 2. Create the schema
-
-```powershell
 psql -U postgres -d cmdb -f sql/01_schema.sql
 ```
 
-### 3. Load sample data
+### 2. Install controller dependencies
 
-```powershell
-psql -U postgres -d cmdb -f sql/02_sample_data.sql
-```
-
-### 4. Install Python dependencies
-
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
+```bash
+sudo apt-get update
+sudo apt-get install -y ansible python3-pip python3-venv
+python3 -m venv .venv
+. .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 5. Set connection variables
+### 3. Set environment variables
 
-Use the values in [`.env.example`](.env.example) or set them manually:
-
-```powershell
-$env:CMDB_DB_NAME="cmdb"
-$env:CMDB_DB_USER="cmdb_app"
-$env:CMDB_DB_PASSWORD="cmdb_app"
-$env:CMDB_DB_HOST="127.0.0.1"
-$env:CMDB_DB_PORT="5432"
+```bash
+export CMDB_DB_NAME=cmdb
+export CMDB_DB_USER=cmdb_app
+export CMDB_DB_PASSWORD=cmdb_app
+export CMDB_DB_HOST=127.0.0.1
+export CMDB_DB_PORT=5432
+export CMDB_ANSIBLE_PRIVATE_KEY=/root/.ssh/cmdb_ansible
 ```
 
-## Python Application
+### 4. Run a live collection
 
-The example application demonstrates the required database interaction for the midterm.
-
-Available commands:
-
-- `python -m app.cli list-hosts`
-- `python -m app.cli show-users --host web-01`
-- `python -m app.cli show-storage --host db-01`
-- `python -m app.cli ingest --file sample_data/cmdb_snapshot.json`
-
-### Example CLI Runs
-
-**List hosts**
-
-![CLI list hosts](screenshots/04-cli-list-hosts.png)
-
-**Show users for web-01**
-
-![CLI show users](screenshots/05-cli-show-users.png)
-
-**Show storage for db-01**
-
-![CLI show storage](screenshots/06-cli-show-storage.png)
-
-**Ingest a collected snapshot**
-
-![CLI ingest](screenshots/07-cli-ingest.png)
-
-## Ansible Collection Workflow
-
-The Ansible playbook at [ansible/playbooks/collect_cmdb.yml](ansible/playbooks/collect_cmdb.yml) gathers:
-
-- hostname
-- primary IPv4 address
-- operating system and kernel version
-- local user account data
-- mounted filesystem and storage metrics
-
-Run it with:
-
-```powershell
-ansible-playbook -i ansible/inventory.ini ansible/playbooks/collect_cmdb.yml
+```bash
+python -m app.cli collect-live
 ```
 
-The output is normalized into the same JSON structure expected by the ingestion command.
+### 5. Start the web dashboard
+
+```bash
+gunicorn --workers 2 --bind 0.0.0.0:8080 app.web:app
+```
+
+The live deployment used the service file at [deploy/it635-cmdb.service](deploy/it635-cmdb.service).
+
+## Useful Commands
+
+- list collected hosts:
+
+```bash
+python -m app.cli list-hosts
+```
+
+- show users for a host:
+
+```bash
+python -m app.cli show-users --host cmdb-rocky-vm
+```
+
+- show storage volumes for a host:
+
+```bash
+python -m app.cli show-storage --host cmdb-rocky-vm
+```
+
+- ingest a saved snapshot:
+
+```bash
+python -m app.cli ingest --file sample_data/cmdb_snapshot_live.json
+```
 
 ## Notes
 
-- The project is structured so the same collection workflow can be adapted for a MongoDB-based final submission later.
-- `ansible-playbook` is typically run from Linux, macOS, or WSL rather than native Windows PowerShell.
+- The inventory in [ansible/inventory.ini](ansible/inventory.ini) reflects the live Proxmox lab used for the demo.
+- The web dashboard is intended to be run on the same controller host that stores the PostgreSQL database and the Ansible private key.

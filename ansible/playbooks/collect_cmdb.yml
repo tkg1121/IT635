@@ -57,8 +57,10 @@
           operating_system: "{{ ansible_distribution }} {{ ansible_distribution_version }}"
           os_family: "{{ ansible_os_family }}"
           kernel_version: "{{ ansible_kernel }}"
+          virtualization_type: "{{ ansible_virtualization_type | default('unknown') }}"
+          virtualization_role: "{{ ansible_virtualization_role | default('unknown') }}"
           total_storage_gb: "{{ ((ansible_mounts | map(attribute='size_total') | map('float') | sum(start=0.0)) / 1073741824) | round(2) }}"
-          last_seen: "{{ lookup('pipe', 'python -c \"from datetime import datetime, timezone; print(datetime.now(timezone.utc).isoformat())\"') }}"
+          last_seen: "{{ lookup('pipe', 'python3 -c \"from datetime import datetime, timezone; print(datetime.now(timezone.utc).isoformat())\"') }}"
           users: "{{ cmdb_users }}"
           storage_volumes: "{{ cmdb_storage_volumes }}"
 
@@ -83,6 +85,6 @@
         mode: "0644"
         content: |
           {{ {
-               'generated_at': lookup('pipe', 'python -c "from datetime import datetime, timezone; print(datetime.now(timezone.utc).isoformat())"'),
+               'generated_at': lookup('pipe', 'python3 -c "from datetime import datetime, timezone; print(datetime.now(timezone.utc).isoformat())"'),
                'hosts': target_hosts | map('extract', hostvars, 'cmdb_host_record') | list
              } | to_nice_json }}

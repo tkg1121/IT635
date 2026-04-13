@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}{{ host.hostname }} | IT 635 Live CMDB{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+    <div>
+        <p class="eyebrow">Host detail</p>
+        <h2>{{ host.hostname }}</h2>
+        <p class="lede">{{ host.operating_system }} on {{ host.primary_ip }}.</p>
+    </div>
+    <a class="button-secondary" href="{{ url_for('hosts_view') }}">Back to Hosts</a>
+</section>
+
+<section class="detail-grid">
+    <article class="panel">
+        <div class="panel-heading">
+            <h3>System Facts</h3>
+        </div>
+        <dl class="facts-grid">
+            <div>
+                <dt>IP Address</dt>
+                <dd>{{ host.primary_ip }}</dd>
+            </div>
+            <div>
+                <dt>OS Family</dt>
+                <dd>{{ host.os_family }}</dd>
+            </div>
+            <div>
+                <dt>Kernel Version</dt>
+                <dd>{{ host.kernel_version or "n/a" }}</dd>
+            </div>
+            <div>
+                <dt>Virtualization Type</dt>
+                <dd>{{ host.virtualization_type or "unknown" }}</dd>
+            </div>
+            <div>
+                <dt>Virtualization Role</dt>
+                <dd>{{ host.virtualization_role or "unknown" }}</dd>
+            </div>
+            <div>
+                <dt>Total Storage</dt>
+                <dd>{{ host.total_storage_gb }} GB</dd>
+            </div>
+            <div>
+                <dt>Last Seen</dt>
+                <dd>{{ host.last_seen }}</dd>
+            </div>
+        </dl>
+    </article>
+
+    <article class="panel">
+        <div class="panel-heading">
+            <h3>Local Users</h3>
+            <span class="muted">{{ users|length }} records</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>UID</th>
+                        <th>Home Directory</th>
+                        <th>Shell</th>
+                        <th>Disabled</th>
+                        <th>System</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.uid }}</td>
+                        <td>{{ user.home_directory }}</td>
+                        <td>{{ user.shell }}</td>
+                        <td>{{ "yes" if user.disabled else "no" }}</td>
+                        <td>{{ "yes" if user.is_system else "no" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <h3>Storage Volumes</h3>
+        <span class="muted">{{ storage|length }} records</span>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Device</th>
+                    <th>Mount Point</th>
+                    <th>Filesystem</th>
+                    <th>Total (GB)</th>
+                    <th>Used (GB)</th>
+                    <th>Available (GB)</th>
+                    <th>Usage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for volume in storage %}
+                <tr>
+                    <td>{{ volume.device_name }}</td>
+                    <td>{{ volume.mount_point }}</td>
+                    <td>{{ volume.filesystem_type }}</td>
+                    <td>{{ volume.total_gb }}</td>
+                    <td>{{ volume.used_gb }}</td>
+                    <td>{{ volume.available_gb }}</td>
+                    <td>{{ volume.usage_percent }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

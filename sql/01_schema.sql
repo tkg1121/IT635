@@ -11,6 +11,8 @@ CREATE TABLE IF NOT EXISTS hosts (
     operating_system TEXT NOT NULL,
     os_family TEXT NOT NULL,
     kernel_version TEXT,
+    virtualization_type TEXT,
+    virtualization_role TEXT,
     total_storage_gb NUMERIC(10, 2) NOT NULL DEFAULT 0 CHECK (total_storage_gb >= 0),
     last_seen TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),

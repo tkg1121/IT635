@@ -47,6 +47,8 @@ def normalize_host(raw_host: dict[str, Any], generated_at: datetime) -> dict[str
         "operating_system": raw_host["operating_system"],
         "os_family": raw_host["os_family"],
         "kernel_version": raw_host.get("kernel_version"),
+        "virtualization_type": raw_host.get("virtualization_type"),
+        "virtualization_role": raw_host.get("virtualization_role"),
         "total_storage_gb": as_decimal(total_storage_gb),
         "last_seen": parse_timestamp(raw_host.get("last_seen") or generated_at),
         "users": raw_host.get("users", []),
@@ -64,10 +66,12 @@ def upsert_host(conn: Any, host: dict[str, Any]) -> int:
                 operating_system,
                 os_family,
                 kernel_version,
+                virtualization_type,
+                virtualization_role,
                 total_storage_gb,
                 last_seen
             )
-            VALUES (%s, %s, %s, %s, %s, %s, %s)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
             ON CONFLICT (hostname)
             DO UPDATE
             SET
@@ -75,6 +79,8 @@ def upsert_host(conn: Any, host: dict[str, Any]) -> int:
                 operating_system = EXCLUDED.operating_system,
                 os_family = EXCLUDED.os_family,
                 kernel_version = EXCLUDED.kernel_version,
+                virtualization_type = EXCLUDED.virtualization_type,
+                virtualization_role = EXCLUDED.virtualization_role,
                 total_storage_gb = EXCLUDED.total_storage_gb,
                 last_seen = EXCLUDED.last_seen,
                 updated_at = NOW()
@@ -86,6 +92,8 @@ def upsert_host(conn: Any, host: dict[str, Any]) -> int:
                 host["operating_system"],
                 host["os_family"],
                 host["kernel_version"],
+                host["virtualization_type"],
+                host["virtualization_role"],
                 host["total_storage_gb"],
                 host["last_seen"],
             ),

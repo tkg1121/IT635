@@ -1,0 +1,727 @@
+﻿{
+    "generated_at":  "2026-04-10T04:17:17.916123+00:00",
+    "hosts":  [
+                  {
+                      "hostname":  "cmdb-ubuntu-ct",
+                      "kernel_version":  "6.8.12-9-pve",
+                      "last_seen":  "2026-04-10T04:17:17.482308+00:00",
+                      "operating_system":  "Ubuntu 22.04",
+                      "os_family":  "Debian",
+                      "primary_ip":  "172.18.255.115",
+                      "storage_volumes":  [
+                                              {
+                                                  "available_gb":  "3.06",
+                                                  "device_name":  "/dev/mapper/pve-vm--115--disk--0",
+                                                  "filesystem_type":  "ext4",
+                                                  "mount_point":  "/",
+                                                  "total_gb":  "3.86",
+                                                  "usage_percent":  "20.63",
+                                                  "used_gb":  "0.8"
+                                              }
+                                          ],
+                      "total_storage_gb":  "3.86",
+                      "users":  [
+                                    {
+                                        "disabled":  false,
+                                        "home_directory":  "/root",
+                                        "is_system":  true,
+                                        "shell":  "/bin/bash",
+                                        "uid":  "0",
+                                        "username":  "root"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/usr/sbin",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "1",
+                                        "username":  "daemon"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/bin",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "2",
+                                        "username":  "bin"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/dev",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "3",
+                                        "username":  "sys"
+                                    },
+                                    {
+                                        "disabled":  false,
+                                        "home_directory":  "/bin",
+                                        "is_system":  true,
+                                        "shell":  "/bin/sync",
+                                        "uid":  "4",
+                                        "username":  "sync"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/usr/games",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "5",
+                                        "username":  "games"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/cache/man",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "6",
+                                        "username":  "man"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/spool/lpd",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "7",
+                                        "username":  "lp"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/mail",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "8",
+                                        "username":  "mail"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/spool/news",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "9",
+                                        "username":  "news"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/spool/uucp",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "10",
+                                        "username":  "uucp"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/bin",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "13",
+                                        "username":  "proxy"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/www",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "33",
+                                        "username":  "www-data"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/backups",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "34",
+                                        "username":  "backup"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/list",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "38",
+                                        "username":  "list"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/run/ircd",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "39",
+                                        "username":  "irc"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/lib/gnats",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "41",
+                                        "username":  "gnats"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/nonexistent",
+                                        "is_system":  false,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "65534",
+                                        "username":  "nobody"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/nonexistent",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "100",
+                                        "username":  "messagebus"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/home/syslog",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "101",
+                                        "username":  "syslog"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/spool/postfix",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "102",
+                                        "username":  "postfix"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/nonexistent",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "103",
+                                        "username":  "_apt"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/run/sshd",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "104",
+                                        "username":  "sshd"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/run/systemd",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "105",
+                                        "username":  "systemd-network"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/run/systemd",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "106",
+                                        "username":  "systemd-resolve"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/run/systemd",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "107",
+                                        "username":  "systemd-timesync"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/run/uuidd",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "108",
+                                        "username":  "uuidd"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/nonexistent",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "109",
+                                        "username":  "tcpdump"
+                                    },
+                                    {
+                                        "disabled":  false,
+                                        "home_directory":  "/home/deploy",
+                                        "is_system":  false,
+                                        "shell":  "/bin/bash",
+                                        "uid":  "1000",
+                                        "username":  "deploy"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/home/backupsvc",
+                                        "is_system":  false,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "1001",
+                                        "username":  "backupsvc"
+                                    },
+                                    {
+                                        "disabled":  false,
+                                        "home_directory":  "/home/opsuser",
+                                        "is_system":  false,
+                                        "shell":  "/bin/bash",
+                                        "uid":  "1002",
+                                        "username":  "opsuser"
+                                    }
+                                ],
+                      "virtualization_role":  "guest",
+                      "virtualization_type":  "lxc"
+                  },
+                  {
+                      "hostname":  "cmdb-debian-ct",
+                      "kernel_version":  "6.8.12-9-pve",
+                      "last_seen":  "2026-04-10T04:17:17.542590+00:00",
+                      "operating_system":  "Debian 12",
+                      "os_family":  "Debian",
+                      "primary_ip":  "172.18.255.116",
+                      "storage_volumes":  [
+                                              {
+                                                  "available_gb":  "3.11",
+                                                  "device_name":  "/dev/mapper/pve-vm--116--disk--0",
+                                                  "filesystem_type":  "ext4",
+                                                  "mount_point":  "/",
+                                                  "total_gb":  "3.86",
+                                                  "usage_percent":  "19.3",
+                                                  "used_gb":  "0.74"
+                                              }
+                                          ],
+                      "total_storage_gb":  "3.86",
+                      "users":  [
+                                    {
+                                        "disabled":  false,
+                                        "home_directory":  "/root",
+                                        "is_system":  true,
+                                        "shell":  "/bin/bash",
+                                        "uid":  "0",
+                                        "username":  "root"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/usr/sbin",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "1",
+                                        "username":  "daemon"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/bin",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "2",
+                                        "username":  "bin"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/dev",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "3",
+                                        "username":  "sys"
+                                    },
+                                    {
+                                        "disabled":  false,
+                                        "home_directory":  "/bin",
+                                        "is_system":  true,
+                                        "shell":  "/bin/sync",
+                                        "uid":  "4",
+                                        "username":  "sync"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/usr/games",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "5",
+                                        "username":  "games"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/cache/man",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "6",
+                                        "username":  "man"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/spool/lpd",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "7",
+                                        "username":  "lp"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/mail",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "8",
+                                        "username":  "mail"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/spool/news",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "9",
+                                        "username":  "news"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/spool/uucp",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "10",
+                                        "username":  "uucp"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/bin",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "13",
+                                        "username":  "proxy"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/www",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "33",
+                                        "username":  "www-data"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/backups",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "34",
+                                        "username":  "backup"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/list",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "38",
+                                        "username":  "list"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/run/ircd",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "39",
+                                        "username":  "irc"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/nonexistent",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "42",
+                                        "username":  "_apt"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/nonexistent",
+                                        "is_system":  false,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "65534",
+                                        "username":  "nobody"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "998",
+                                        "username":  "systemd-network"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/spool/postfix",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "100",
+                                        "username":  "postfix"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/run/sshd",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "101",
+                                        "username":  "sshd"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "997",
+                                        "username":  "systemd-timesync"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/nonexistent",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "102",
+                                        "username":  "messagebus"
+                                    }
+                                ],
+                      "virtualization_role":  "guest",
+                      "virtualization_type":  "lxc"
+                  },
+                  {
+                      "hostname":  "cmdb-rocky-vm",
+                      "kernel_version":  "5.14.0-611.34.1.el9_7.x86_64",
+                      "last_seen":  "2026-04-10T04:17:17.549879+00:00",
+                      "operating_system":  "Rocky 9.7",
+                      "os_family":  "Rocky",
+                      "primary_ip":  "172.18.255.117",
+                      "storage_volumes":  [
+                                              {
+                                                  "available_gb":  "7.65",
+                                                  "device_name":  "/dev/sda4",
+                                                  "filesystem_type":  "xfs",
+                                                  "mount_point":  "/",
+                                                  "total_gb":  "8.86",
+                                                  "usage_percent":  "13.66",
+                                                  "used_gb":  "1.21"
+                                              },
+                                              {
+                                                  "available_gb":  "0.42",
+                                                  "device_name":  "/dev/sda3",
+                                                  "filesystem_type":  "xfs",
+                                                  "mount_point":  "/boot",
+                                                  "total_gb":  "0.91",
+                                                  "usage_percent":  "53.76",
+                                                  "used_gb":  "0.49"
+                                              },
+                                              {
+                                                  "available_gb":  "0.09",
+                                                  "device_name":  "/dev/sda2",
+                                                  "filesystem_type":  "vfat",
+                                                  "mount_point":  "/boot/efi",
+                                                  "total_gb":  "0.1",
+                                                  "usage_percent":  "10.32",
+                                                  "used_gb":  "0.01"
+                                              }
+                                          ],
+                      "total_storage_gb":  "9.87",
+                      "users":  [
+                                    {
+                                        "disabled":  false,
+                                        "home_directory":  "/root",
+                                        "is_system":  true,
+                                        "shell":  "/bin/bash",
+                                        "uid":  "0",
+                                        "username":  "root"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/bin",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/nologin",
+                                        "uid":  "1",
+                                        "username":  "bin"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/sbin",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/nologin",
+                                        "uid":  "2",
+                                        "username":  "daemon"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/adm",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/nologin",
+                                        "uid":  "3",
+                                        "username":  "adm"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/spool/lpd",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/nologin",
+                                        "uid":  "4",
+                                        "username":  "lp"
+                                    },
+                                    {
+                                        "disabled":  false,
+                                        "home_directory":  "/sbin",
+                                        "is_system":  true,
+                                        "shell":  "/bin/sync",
+                                        "uid":  "5",
+                                        "username":  "sync"
+                                    },
+                                    {
+                                        "disabled":  false,
+                                        "home_directory":  "/sbin",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/shutdown",
+                                        "uid":  "6",
+                                        "username":  "shutdown"
+                                    },
+                                    {
+                                        "disabled":  false,
+                                        "home_directory":  "/sbin",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/halt",
+                                        "uid":  "7",
+                                        "username":  "halt"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/spool/mail",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/nologin",
+                                        "uid":  "8",
+                                        "username":  "mail"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/root",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/nologin",
+                                        "uid":  "11",
+                                        "username":  "operator"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/usr/games",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/nologin",
+                                        "uid":  "12",
+                                        "username":  "games"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/ftp",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/nologin",
+                                        "uid":  "14",
+                                        "username":  "ftp"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/",
+                                        "is_system":  false,
+                                        "shell":  "/sbin/nologin",
+                                        "uid":  "65534",
+                                        "username":  "nobody"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/nologin",
+                                        "uid":  "999",
+                                        "username":  "systemd-coredump"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/nologin",
+                                        "uid":  "81",
+                                        "username":  "dbus"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "59",
+                                        "username":  "tss"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/nologin",
+                                        "uid":  "998",
+                                        "username":  "polkitd"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/lib/rpcbind",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/nologin",
+                                        "uid":  "32",
+                                        "username":  "rpc"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/nologin",
+                                        "uid":  "997",
+                                        "username":  "sssd"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/lib/setroubleshoot",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "996",
+                                        "username":  "setroubleshoot"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/lib/nfs",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/nologin",
+                                        "uid":  "29",
+                                        "username":  "rpcuser"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/usr/share/empty.sshd",
+                                        "is_system":  true,
+                                        "shell":  "/usr/sbin/nologin",
+                                        "uid":  "74",
+                                        "username":  "sshd"
+                                    },
+                                    {
+                                        "disabled":  true,
+                                        "home_directory":  "/var/lib/chrony",
+                                        "is_system":  true,
+                                        "shell":  "/sbin/nologin",
+                                        "uid":  "995",
+                                        "username":  "chrony"
+                                    },
+                                    {
+                                        "disabled":  false,
+                                        "home_directory":  "/home/ncae-lab2026",
+                                        "is_system":  false,
+                                        "shell":  "/bin/bash",
+                                        "uid":  "1000",
+                                        "username":  "ncae-lab2026"
+                                    },
+                                    {
+                                        "disabled":  false,
+                                        "home_directory":  "/home/ansibleadmin",
+                                        "is_system":  false,
+                                        "shell":  "/bin/bash",
+                                        "uid":  "1001",
+                                        "username":  "ansibleadmin"
+                                    }
+                                ],
+                      "virtualization_role":  "guest",
+                      "virtualization_type":  "kvm"
+                  }
+              ]
+}

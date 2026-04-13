@@ -7,6 +7,8 @@
       "operating_system": "Ubuntu 22.04.4 LTS",
       "os_family": "Debian",
       "kernel_version": "6.8.0-40-generic",
+      "virtualization_type": "lxc",
+      "virtualization_role": "guest",
       "total_storage_gb": 120.0,
       "last_seen": "2026-04-09T22:05:00Z",
       "users": [
@@ -62,6 +64,8 @@
       "operating_system": "Rocky Linux 9.4",
       "os_family": "RedHat",
       "kernel_version": "5.14.0-427.13.1.el9_4.x86_64",
+      "virtualization_type": "kvm",
+      "virtualization_role": "guest",
       "total_storage_gb": 400.0,
       "last_seen": "2026-04-09T22:05:00Z",
       "users": [
@@ -117,6 +121,8 @@
       "operating_system": "Debian 12",
       "os_family": "Debian",
       "kernel_version": "6.1.0-18-amd64",
+      "virtualization_type": "lxc",
+      "virtualization_role": "guest",
       "total_storage_gb": 1024.0,
       "last_seen": "2026-04-09T22:05:00Z",
       "users": [

@@ -1,0 +1,19 @@
+[Unit]
+Description=IT 635 Live CMDB Dashboard
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/it635-cmdb
+Environment=CMDB_DB_NAME=cmdb
+Environment=CMDB_DB_USER=cmdb_app
+Environment=CMDB_DB_PASSWORD=cmdb_app
+Environment=CMDB_DB_HOST=127.0.0.1
+Environment=CMDB_DB_PORT=5432
+Environment=CMDB_ANSIBLE_PRIVATE_KEY=/root/.ssh/cmdb_ansible
+ExecStart=/opt/it635-cmdb/.venv/bin/gunicorn --workers 2 --bind 0.0.0.0:8080 app.web:app
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .env
 *.zip
+sample_data/cmdb_snapshot.generated.json

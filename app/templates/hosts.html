@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Hosts | IT 635 Live CMDB{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+    <div>
+        <p class="eyebrow">Inventory view</p>
+        <h2>Managed Hosts</h2>
+        <p class="lede">Each record below is stored in PostgreSQL after Ansible collects facts from the live lab.</p>
+    </div>
+    <a class="button-secondary" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</section>
+
+<section class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Hostname</th>
+                    <th>IP Address</th>
+                    <th>Operating System</th>
+                    <th>Virtualization</th>
+                    <th>Total Storage (GB)</th>
+                    <th>Users</th>
+                    <th>Volumes</th>
+                    <th>Last Seen</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for host in hosts %}
+                <tr>
+                    <td><a href="{{ url_for('host_detail', hostname=host.hostname) }}">{{ host.hostname }}</a></td>
+                    <td>{{ host.primary_ip }}</td>
+                    <td>{{ host.operating_system }}</td>
+                    <td>{{ host.virtualization_type or "unknown" }}</td>
+                    <td>{{ host.total_storage_gb }}</td>
+                    <td>{{ host.user_count }}</td>
+                    <td>{{ host.volume_count }}</td>
+                    <td>{{ host.last_seen }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

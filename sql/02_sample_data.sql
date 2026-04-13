@@ -9,14 +9,16 @@ INSERT INTO hosts (
     operating_system,
     os_family,
     kernel_version,
+    virtualization_type,
+    virtualization_role,
     total_storage_gb,
     last_seen,
     created_at,
     updated_at
 ) VALUES
-    (1, 'web-01', '192.168.56.21', 'Ubuntu 22.04.4 LTS', 'Debian', '6.8.0-40-generic', 120.00, '2026-04-09 22:05:00+00', NOW(), NOW()),
-    (2, 'db-01', '192.168.56.22', 'Rocky Linux 9.4', 'RedHat', '5.14.0-427.13.1.el9_4.x86_64', 400.00, '2026-04-09 22:05:00+00', NOW(), NOW()),
-    (3, 'backup-01', '192.168.56.23', 'Debian 12', 'Debian', '6.1.0-18-amd64', 1024.00, '2026-04-09 22:05:00+00', NOW(), NOW());
+    (1, 'web-01', '192.168.56.21', 'Ubuntu 22.04.4 LTS', 'Debian', '6.8.0-40-generic', 'lxc', 'guest', 120.00, '2026-04-09 22:05:00+00', NOW(), NOW()),
+    (2, 'db-01', '192.168.56.22', 'Rocky Linux 9.4', 'RedHat', '5.14.0-427.13.1.el9_4.x86_64', 'kvm', 'guest', 400.00, '2026-04-09 22:05:00+00', NOW(), NOW()),
+    (3, 'backup-01', '192.168.56.23', 'Debian 12', 'Debian', '6.1.0-18-amd64', 'lxc', 'guest', 1024.00, '2026-04-09 22:05:00+00', NOW(), NOW());
 
 INSERT INTO users (
     user_id,

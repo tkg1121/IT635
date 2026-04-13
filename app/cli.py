@@ -10,8 +10,10 @@ from typing import Any
 
 from psycopg import Error as PsycopgError
 
+from .collection import run_live_collection
 from .db import get_connection
 from .ingest import ingest_snapshot, load_snapshot
+from .queries import fetch_hosts
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -56,26 +58,7 @@ def print_table(rows: list[dict[str, Any]]) -> None:
 
 
 def list_hosts() -> None:
-    query = """
-        SELECT
-            h.host_id,
-            h.hostname,
-            host(h.primary_ip) AS primary_ip,
-            h.operating_system,
-            h.total_storage_gb,
-            COUNT(DISTINCT u.user_id) AS user_count,
-            COUNT(DISTINCT v.volume_id) AS volume_count,
-            h.last_seen
-        FROM hosts h
-        LEFT JOIN users u ON u.host_id = h.host_id
-        LEFT JOIN storage_volumes v ON v.host_id = h.host_id
-        GROUP BY h.host_id
-        ORDER BY h.hostname
-    """
-    with get_connection() as conn, conn.cursor() as cur:
-        cur.execute(query)
-        rows = cur.fetchall()
-    print_table(rows)
+    print_table(fetch_hosts())
 
 
 def show_users(hostname: str) -> None:
@@ -128,6 +111,11 @@ def ingest_file(file_path: Path) -> None:
     print(f"Ingested {host_count} host records from {file_path}.")
 
 
+def collect_live() -> None:
+    result = run_live_collection()
+    print(f"Collected and ingested {result.host_count} live host records from {result.snapshot_path}.")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Lightweight CMDB command-line interface")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -147,6 +135,8 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"Path to the snapshot file. Default: {DEFAULT_SNAPSHOT}",
     )
 
+    subparsers.add_parser("collect-live", help="Run the Ansible playbook and ingest live host data")
+
     return parser
 
 
@@ -163,6 +153,8 @@ def main() -> int:
             show_storage(args.host)
         elif args.command == "ingest":
             ingest_file(Path(args.file))
+        elif args.command == "collect-live":
+            collect_live()
         else:
             parser.error(f"Unsupported command: {args.command}")
     except PsycopgError as exc:

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | IT 635 Live CMDB{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Live environment summary</p>
+        <h2>Configuration data collected from real Proxmox guests</h2>
+        <p class="lede">
+            This dashboard reads from PostgreSQL after Ansible gathers host facts, local users,
+            and storage data from the managed containers and VM in the lab.
+        </p>
+    </div>
+    <form method="post" action="{{ url_for('collect') }}">
+        <button class="button-primary" type="submit">Run Live Collection</button>
+    </form>
+</section>
+
+<section class="card-grid">
+    <article class="summary-card">
+        <span class="summary-label">Managed Hosts</span>
+        <strong>{{ summary.total_hosts }}</strong>
+    </article>
+    <article class="summary-card">
+        <span class="summary-label">Local Users</span>
+        <strong>{{ summary.total_users }}</strong>
+    </article>
+    <article class="summary-card">
+        <span class="summary-label">Storage Volumes</span>
+        <strong>{{ summary.total_volumes }}</strong>
+    </article>
+    <article class="summary-card">
+        <span class="summary-label">Guest Mix</span>
+        <strong>{{ summary.container_count }} containers / {{ summary.vm_count }} VMs</strong>
+    </article>
+</section>
+
+<section class="panel-grid">
+    <article class="panel">
+        <div class="panel-heading">
+            <h3>Tracked Hosts</h3>
+            <a href="{{ url_for('hosts_view') }}">View all</a>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hostname</th>
+                        <th>IP Address</th>
+                        <th>Platform</th>
+                        <th>Type</th>
+                        <th>Users</th>
+                        <th>Volumes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for host in hosts %}
+                    <tr>
+                        <td><a href="{{ url_for('host_detail', hostname=host.hostname) }}">{{ host.hostname }}</a></td>
+                        <td>{{ host.primary_ip }}</td>
+                        <td>{{ host.operating_system }}</td>
+                        <td><span class="badge">{{ host.virtualization_type or "unknown" }}</span></td>
+                        <td>{{ host.user_count }}</td>
+                        <td>{{ host.volume_count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-heading">
+            <h3>Storage Usage Highlights</h3>
+            <span class="muted">Highest utilization volumes</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hostname</th>
+                        <th>Mount Point</th>
+                        <th>Filesystem</th>
+                        <th>Used (GB)</th>
+                        <th>Total (GB)</th>
+                        <th>Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for volume in hot_volumes %}
+                    <tr>
+                        <td>{{ volume.hostname }}</td>
+                        <td>{{ volume.mount_point }}</td>
+                        <td>{{ volume.filesystem_type }}</td>
+                        <td>{{ volume.used_gb }}</td>
+                        <td>{{ volume.total_gb }}</td>
+                        <td>{{ volume.usage_percent }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <h3>Operating System Breakdown</h3>
+        <span class="muted">Latest collection: {{ summary.last_collection or "n/a" }}</span>
+    </div>
+    <div class="tag-row">
+        {% for item in summary.os_breakdown %}
+        <span class="tag">{{ item.os_family }}: {{ item.host_count }}</span>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
