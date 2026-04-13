@@ -74,6 +74,22 @@ The screenshots below were captured from the actual Proxmox deployment and the l
 
 ![Web host detail](screenshots/06-web-host-detail.png)
 
+### PostgreSQL Commands in Proxmox noVNC
+
+![PostgreSQL tables in browser console](screenshots/07-postgres-tables-terminal.png)
+
+![PostgreSQL describe hosts in browser console](screenshots/08-postgres-describe-hosts-terminal.png)
+
+![PostgreSQL select hosts in browser console](screenshots/09-postgres-select-hosts-terminal.png)
+
+### PostgreSQL Commands as Rendered Terminal Captures
+
+![Rendered PostgreSQL tables terminal](screenshots/10-postgres-tables-rendered-terminal.png)
+
+![Rendered PostgreSQL describe hosts terminal](screenshots/11-postgres-describe-hosts-rendered-terminal.png)
+
+![Rendered PostgreSQL select hosts terminal](screenshots/12-postgres-select-hosts-rendered-terminal.png)
+
 ## Running the Project
 
 ### 1. Create the database
