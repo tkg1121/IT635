@@ -54,41 +54,65 @@ The screenshots below were captured from the actual Proxmox deployment and the l
 
 ![Proxmox container summary](screenshots/01-proxmox-container-summary.png)
 
+This Proxmox summary view shows the live controller container `111` (`it635-db`) running on the host `CyberRange`. This container is the system that stores the CMDB database and hosts the web application.
+
 ### Proxmox noVNC Console for the Controller Container
 
 ![Proxmox container console](screenshots/02-proxmox-container-console.png)
+
+This browser-based noVNC console connects directly to the controller container. It was used to run live PostgreSQL commands and verify the deployed CMDB environment from inside Proxmox.
 
 ### Proxmox noVNC Console for the Managed VM
 
 ![Proxmox VM console](screenshots/03-proxmox-vm-console.png)
 
+This screenshot shows the managed Rocky Linux virtual machine `117` (`cmdb-rocky-vm`) in the Proxmox console. It is one of the real guests targeted by the Ansible inventory during live collection.
+
 ### Live Dashboard
 
 ![Live dashboard](screenshots/04-web-dashboard.png)
+
+The dashboard summarizes the current CMDB contents after a live collection run, including the number of managed hosts, collected users, tracked storage volumes, and the current mix of containers and virtual machines.
 
 ### Host Inventory View
 
 ![Web hosts view](screenshots/05-web-hosts.png)
 
+This inventory page lists each managed guest that was collected from the live lab, along with its IP address, operating system, virtualization type, storage total, and last-seen timestamp.
+
 ### Host Detail View
 
 ![Web host detail](screenshots/06-web-host-detail.png)
+
+The host detail page shows the full record for a single managed system, including system facts, local user accounts, and storage volume usage pulled from PostgreSQL.
 
 ### PostgreSQL Commands in Proxmox noVNC
 
 ![PostgreSQL tables in browser console](screenshots/07-postgres-tables-terminal.png)
 
+This browser-console screenshot shows the live `\dt` command being executed inside the controller container to confirm that the CMDB tables exist in PostgreSQL.
+
 ![PostgreSQL describe hosts in browser console](screenshots/08-postgres-describe-hosts-terminal.png)
 
+This capture shows the `\d hosts` output, which documents the `hosts` table structure, including keys, defaults, and relationships used by the CMDB schema.
+
 ![PostgreSQL select hosts in browser console](screenshots/09-postgres-select-hosts-terminal.png)
+
+This query displays the live host records collected from the Proxmox lab, including the managed containers and virtual machine stored in the database.
 
 ### PostgreSQL Commands as Rendered Terminal Captures
 
 ![Rendered PostgreSQL tables terminal](screenshots/10-postgres-tables-rendered-terminal.png)
 
+This is a cleaner rendered version of the same `\dt` command shown above for readability in the repository.
+
 ![Rendered PostgreSQL describe hosts terminal](screenshots/11-postgres-describe-hosts-rendered-terminal.png)
 
+This rendered screenshot presents the `hosts` table definition in a clearer terminal format while preserving the exact PostgreSQL output.
+
 ![Rendered PostgreSQL select hosts terminal](screenshots/12-postgres-select-hosts-rendered-terminal.png)
+
+This rendered screenshot shows the same live host query result in a more presentation-friendly format for documentation purposes.
 
 ## Running the Project
 
