@@ -1,0 +1,19 @@
+Collections:
+[
+  'hosts',
+  'storage_volumes',
+  'users'
+]
+
+Document counts:
+hosts: 3
+users: 8
+storage_volumes: 5
+
+Valid host insert test:
+valid insert succeeded
+
+Invalid host insert test:
+invalid insert failed as expected: Document failed validation
+
+Cleanup complete.

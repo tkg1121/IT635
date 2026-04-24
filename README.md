@@ -2,6 +2,10 @@
 
 This repository contains a live Configuration Management Database (CMDB) project built for IT 635. The project uses Ansible to collect configuration data from real Proxmox guests, stores the results in PostgreSQL, and presents the collected information through a Python web dashboard.
 
+## Final Branch Note
+
+The MongoDB final deliverable for this project is in [mongodb_final/setup_cmdb_mongodb.js](mongodb_final/setup_cmdb_mongodb.js). It creates a MongoDB CMDB with `hosts`, `users`, and `storage_volumes` collections, applies schema validation, builds indexes, and loads sample data for a quick demo.
+
 ## Live Lab Deployment
 
 This project was deployed in a real Proxmox environment on `172.18.0.100`.

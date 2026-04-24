@@ -1,0 +1,11 @@
+Created collection: hosts
+Created collection: users
+Created collection: storage_volumes
+
+Database ready: cmdb_final
+hosts: 3
+users: 8
+storage_volumes: 5
+
+Example query:
+db.getSiblingDB("cmdb_final").hosts.find({}, { _id: 0, hostname: 1, primary_ip: 1, operating_system: 1 })
