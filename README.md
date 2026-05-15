@@ -1,6 +1,6 @@
 # IT 635 - Live CMDB Project
 
-This repository contains a live Configuration Management Database (CMDB) project built for IT 635. The project uses Ansible to collect configuration data from real Proxmox guests, stores the results in PostgreSQL, and presents the collected information through a Python web dashboard.
+This repository contains a live Configuration Management Database (CMDB) project built for IT 635. The original project uses Ansible to collect configuration data from real Proxmox guests, and the `final` branch adapts that CMDB design to MongoDB for the final deliverable.
 
 ## Final Branch Note
 
@@ -19,10 +19,9 @@ Lab components used for the live demo:
 
 The controller runs:
 
-- PostgreSQL for CMDB storage
-- Ansible for fact gathering
-- Python CLI ingestion commands
-- Flask + Gunicorn for the web dashboard
+- MongoDB for the final CMDB database
+- Ansible for fact gathering in the original live lab
+- `mongosh` scripts for MongoDB setup and validation
 
 ## Project Files
 
@@ -118,77 +117,62 @@ This rendered screenshot presents the `hosts` table definition in a clearer term
 
 This rendered screenshot shows the same live host query result in a more presentation-friendly format for documentation purposes.
 
-## Running the Project
+## Running the Final Deliverable
 
-### 1. Create the database
+### 1. Run the MongoDB setup script
 
 ```bash
-psql -U postgres -f sql/00_create_database.sql
-psql -U postgres -d cmdb -f sql/01_schema.sql
+mongosh mongodb_final/setup_cmdb_mongodb.js
 ```
 
-### 2. Install controller dependencies
+### 2. Or run it from inside `mongosh`
 
-```bash
-sudo apt-get update
-sudo apt-get install -y ansible python3-pip python3-venv
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
+```javascript
+load("mongodb_final/setup_cmdb_mongodb.js")
 ```
 
-### 3. Set environment variables
+### 3. Test the schema validation
 
 ```bash
-export CMDB_DB_NAME=cmdb
-export CMDB_DB_USER=cmdb_app
-export CMDB_DB_PASSWORD=cmdb_app
-export CMDB_DB_HOST=127.0.0.1
-export CMDB_DB_PORT=5432
-export CMDB_ANSIBLE_PRIVATE_KEY=/root/.ssh/cmdb_ansible
+mongosh mongodb_final/test_validation.js
 ```
 
-### 4. Run a live collection
+### 4. Query the new database
 
-```bash
-python -m app.cli collect-live
+```javascript
+db.getSiblingDB("cmdb_final").hosts.find(
+  {},
+  { _id: 0, hostname: 1, primary_ip: 1, operating_system: 1, virtualization_type: 1 }
+)
 ```
 
-### 5. Start the web dashboard
+## Useful MongoDB Commands
 
-```bash
-gunicorn --workers 2 --bind 0.0.0.0:8080 app.web:app
+- show the collections in the final database:
+
+```javascript
+db.getSiblingDB("cmdb_final").getCollectionNames()
 ```
 
-The live deployment used the service file at [deploy/it635-cmdb.service](deploy/it635-cmdb.service).
+- list the host documents:
 
-## Useful Commands
-
-- list collected hosts:
-
-```bash
-python -m app.cli list-hosts
+```javascript
+db.getSiblingDB("cmdb_final").hosts.find({}, { _id: 0, hostname: 1, primary_ip: 1, operating_system: 1 })
 ```
 
-- show users for a host:
+- show users for one host:
 
-```bash
-python -m app.cli show-users --host cmdb-rocky-vm
+```javascript
+db.getSiblingDB("cmdb_final").users.find({ host_id: "host-vm-117" }, { _id: 0, username: 1, shell: 1, disabled: 1 })
 ```
 
-- show storage volumes for a host:
+- show storage volumes for one host:
 
-```bash
-python -m app.cli show-storage --host cmdb-rocky-vm
-```
-
-- ingest a saved snapshot:
-
-```bash
-python -m app.cli ingest --file sample_data/cmdb_snapshot_live.json
+```javascript
+db.getSiblingDB("cmdb_final").storage_volumes.find({ host_id: "host-vm-117" }, { _id: 0, mount_point: 1, total_gb: 1, used_gb: 1, usage_percent: 1 })
 ```
 
 ## Notes
 
-- The inventory in [ansible/inventory.ini](ansible/inventory.ini) reflects the live Proxmox lab used for the demo.
-- The web dashboard is intended to be run on the same controller host that stores the PostgreSQL database and the Ansible private key.
+- The MongoDB final setup script is in [mongodb_final/setup_cmdb_mongodb.js](mongodb_final/setup_cmdb_mongodb.js).
+- The validator test script is in [mongodb_final/test_validation.js](mongodb_final/test_validation.js).
