@@ -41,13 +41,13 @@ The controller runs:
 
 ## Database Design
 
-The CMDB stores data in three related tables:
+The MongoDB final deliverable stores CMDB data in three collections:
 
 - `hosts`
 - `users`
 - `storage_volumes`
 
-The schema uses primary keys, foreign keys, and sequences. Host records also store virtualization metadata so the dashboard can distinguish Proxmox containers from virtual machines.
+The setup script applies schema validation and indexes to support a document-based version of the CMDB while keeping the same overall host, user, and storage structure from the midterm.
 
 ## Live Screenshots
 
@@ -63,7 +63,7 @@ This Proxmox summary view shows the live controller container `111` (`it635-db`)
 
 ![Proxmox container console](screenshots/02-proxmox-container-console.png)
 
-This browser-based noVNC console connects directly to the controller container. It was used to run live PostgreSQL commands and verify the deployed CMDB environment from inside Proxmox.
+This browser-based noVNC console connects directly to the controller container. It was used to verify the live CMDB environment from inside Proxmox and to run the database commands used for the project.
 
 ### Proxmox noVNC Console for the Managed VM
 
@@ -87,35 +87,21 @@ This inventory page lists each managed guest that was collected from the live la
 
 ![Web host detail](screenshots/06-web-host-detail.png)
 
-The host detail page shows the full record for a single managed system, including system facts, local user accounts, and storage volume usage pulled from PostgreSQL.
+The host detail page shows the full record for a single managed system, including system facts, local user accounts, and storage volume usage from the CMDB design that was later adapted to MongoDB for the final deliverable.
 
-### PostgreSQL Commands in Proxmox noVNC
+### MongoDB Final Commands as Rendered Terminal Captures
 
-![PostgreSQL tables in browser console](screenshots/07-postgres-tables-terminal.png)
+![Rendered MongoDB setup terminal](screenshots/10-mongo-collections-rendered-terminal.png)
 
-This browser-console screenshot shows the live `\dt` command being executed inside the controller container to confirm that the CMDB tables exist in PostgreSQL.
+This rendered terminal capture shows the MongoDB setup script creating the `hosts`, `users`, and `storage_volumes` collections in the `cmdb_final` database and reporting the seeded document counts.
 
-![PostgreSQL describe hosts in browser console](screenshots/08-postgres-describe-hosts-terminal.png)
+![Rendered MongoDB validation terminal](screenshots/11-mongo-hosts-validator-rendered-terminal.png)
 
-This capture shows the `\d hosts` output, which documents the `hosts` table structure, including keys, defaults, and relationships used by the CMDB schema.
+This capture shows the validator test running against the `hosts` collection, including one valid insert and one invalid insert that fails with `Document failed validation`.
 
-![PostgreSQL select hosts in browser console](screenshots/09-postgres-select-hosts-terminal.png)
+![Rendered MongoDB host query terminal](screenshots/12-mongo-hosts-find-rendered-terminal.png)
 
-This query displays the live host records collected from the Proxmox lab, including the managed containers and virtual machine stored in the database.
-
-### PostgreSQL Commands as Rendered Terminal Captures
-
-![Rendered PostgreSQL tables terminal](screenshots/10-postgres-tables-rendered-terminal.png)
-
-This is a cleaner rendered version of the same `\dt` command shown above for readability in the repository.
-
-![Rendered PostgreSQL describe hosts terminal](screenshots/11-postgres-describe-hosts-rendered-terminal.png)
-
-This rendered screenshot presents the `hosts` table definition in a clearer terminal format while preserving the exact PostgreSQL output.
-
-![Rendered PostgreSQL select hosts terminal](screenshots/12-postgres-select-hosts-rendered-terminal.png)
-
-This rendered screenshot shows the same live host query result in a more presentation-friendly format for documentation purposes.
+This rendered terminal screenshot shows a `mongosh` query against the `hosts` collection, listing the live lab systems that were used as the basis for the MongoDB final sample data.
 
 ## Running the Final Deliverable
 
